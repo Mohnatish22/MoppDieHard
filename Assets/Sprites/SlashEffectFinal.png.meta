@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 023ee612bf40899418bf736903fced8f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4238698712994741626
+    second: SlashEffectFinal_0
+  - first:
+      213: -1222398159013370461
+    second: SlashEffectFinal_1
+  - first:
+      213: -3153452136361834997
+    second: SlashEffectFinal_2
+  - first:
+      213: 2872029933021291795
+    second: SlashEffectFinal_3
+  - first:
+      213: 3330745970640327421
+    second: SlashEffectFinal_4
+  - first:
+      213: 10267050623858231
+    second: SlashEffectFinal_5
+  - first:
+      213: -5629707176120973950
+    second: SlashEffectFinal_6
+  - first:
+      213: 8090856754403140084
+    second: SlashEffectFinal_7
+  - first:
+      213: 2994324358534818614
+    second: SlashEffectFinal_8
+  - first:
+      213: -4596528830957481438
+    second: SlashEffectFinal_9
+  - first:
+      213: 6974249822561801250
+    second: SlashEffectFinal_10
+  - first:
+      213: 8986815540282996252
+    second: SlashEffectFinal_11
+  - first:
+      213: -8406735139805552264
+    second: SlashEffectFinal_12
+  - first:
+      213: -4064007378267645986
+    second: SlashEffectFinal_13
+  - first:
+      213: -1666941269413789253
+    second: SlashEffectFinal_14
+  - first:
+      213: 6104765152389639734
+    second: SlashEffectFinal_15
+  - first:
+      213: 7985020520037315959
+    second: SlashEffectFinal_16
+  - first:
+      213: -7788301439477700813
+    second: SlashEffectFinal_17
+  - first:
+      213: -2705649576586616001
+    second: SlashEffectFinal_18
+  - first:
+      213: 1232406485418590578
+    second: SlashEffectFinal_19
+  - first:
+      213: -5713214798871262337
+    second: SlashEffectFinal_20
+  - first:
+      213: -1636787611395205787
+    second: SlashEffectFinal_21
+  - first:
+      213: 5135476391320403978
+    second: SlashEffectFinal_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SlashEffectFinal_0
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 139
+        width: 1185
+        height: 885
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 73}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7df4f99502e2da30800000000000000
+      internalID: 4238698712994741626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_1
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 862
+        width: 39
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5aae5d95b290fe0800000000000000
+      internalID: -1222398159013370461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_2
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 879
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06c4fb5dffac34d0800000000000000
+      internalID: -3153452136361834997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_3
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 861
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 315e506e1008bd720800000000000000
+      internalID: 2872029933021291795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_4
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 861
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df2941130df293e20800000000000000
+      internalID: 3330745970640327421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_5
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 864
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 736735104d9742000800000000000000
+      internalID: 10267050623858231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_6
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 856
+        width: 32
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28587d996234fd1b0800000000000000
+      internalID: -5629707176120973950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_7
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 657
+        width: 29
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f1e4c6d95f784070800000000000000
+      internalID: 8090856754403140084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_8
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 606
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b64c4b32afd8920800000000000000
+      internalID: 2994324358534818614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_9
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 592
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22210f6b169d530c0800000000000000
+      internalID: -4596528830957481438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_10
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 583
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22490a0334389c060800000000000000
+      internalID: 6974249822561801250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_11
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 586
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c163784ae1597bc70800000000000000
+      internalID: 8986815540282996252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_12
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 559
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 871a81f5ee6455b80800000000000000
+      internalID: -8406735139805552264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_13
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 532
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed75acd42deb997c0800000000000000
+      internalID: -4064007378267645986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_14
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 516
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb1072f4fb5ddd8e0800000000000000
+      internalID: -1666941269413789253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_15
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 501
+        width: 29
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e2e59cf8b78b450800000000000000
+      internalID: 6104765152389639734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_16
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 471
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77577054bdd70de60800000000000000
+      internalID: 7985020520037315959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_17
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 487
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337a440ea156ae390800000000000000
+      internalID: -7788301439477700813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_18
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 458
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f336ed49b0a937ad0800000000000000
+      internalID: -2705649576586616001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_19
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 439
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271434e3b236a1110800000000000000
+      internalID: 1232406485418590578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_20
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 191
+        width: 35
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7b06cb096596b0b0800000000000000
+      internalID: -5713214798871262337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_21
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 200
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565570ae656f849e0800000000000000
+      internalID: -1636787611395205787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashEffectFinal_22
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 153
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00ce09a190e44740800000000000000
+      internalID: 5135476391320403978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a1ac95e638574fd48834098b3e318f11
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SlashEffectFinal_0: 4238698712994741626
+      SlashEffectFinal_1: -1222398159013370461
+      SlashEffectFinal_10: 6974249822561801250
+      SlashEffectFinal_11: 8986815540282996252
+      SlashEffectFinal_12: -8406735139805552264
+      SlashEffectFinal_13: -4064007378267645986
+      SlashEffectFinal_14: -1666941269413789253
+      SlashEffectFinal_15: 6104765152389639734
+      SlashEffectFinal_16: 7985020520037315959
+      SlashEffectFinal_17: -7788301439477700813
+      SlashEffectFinal_18: -2705649576586616001
+      SlashEffectFinal_19: 1232406485418590578
+      SlashEffectFinal_2: -3153452136361834997
+      SlashEffectFinal_20: -5713214798871262337
+      SlashEffectFinal_21: -1636787611395205787
+      SlashEffectFinal_22: 5135476391320403978
+      SlashEffectFinal_3: 2872029933021291795
+      SlashEffectFinal_4: 3330745970640327421
+      SlashEffectFinal_5: 10267050623858231
+      SlashEffectFinal_6: -5629707176120973950
+      SlashEffectFinal_7: 8090856754403140084
+      SlashEffectFinal_8: 2994324358534818614
+      SlashEffectFinal_9: -4596528830957481438
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
