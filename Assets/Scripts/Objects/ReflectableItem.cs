@@ -22,10 +22,10 @@ public class ReflectableItem : MonoBehaviour
     private EnemySpawner ownerSpawner;
 
     private bool isFalling = true;
-    private bool isLaunched = false;
-    private Vector2 launchDirection = Vector2.zero;
-    private float launchTimer = 0f;
-    private bool notifiedSpawner = false;
+    private bool isLaunched;
+    private Vector2 launchDirection;
+    private float launchTimer;
+    private bool notifiedSpawner;
 
     public void Init(EnemySpawner spawner)
     {
@@ -60,10 +60,7 @@ public class ReflectableItem : MonoBehaviour
             return;
         }
 
-        if (isFalling)
-            rb.linearVelocity = new Vector2(0f, -fallSpeed);
-        else
-            rb.linearVelocity = Vector2.zero;
+        rb.linearVelocity = isFalling ? new Vector2(0f, -fallSpeed) : Vector2.zero;
 
         if (transform.position.y < despawnY)
             Destroy(gameObject);
@@ -81,7 +78,8 @@ public class ReflectableItem : MonoBehaviour
 
     private void HandleCollider(Collider2D other)
     {
-        if (other == null) return;
+        if (other == null)
+            return;
 
         if (GameSessionState.IsGameOver)
         {
@@ -101,7 +99,6 @@ public class ReflectableItem : MonoBehaviour
             {
                 isFalling = false;
                 rb.linearVelocity = Vector2.zero;
-                return;
             }
 
             return;
@@ -113,7 +110,7 @@ public class ReflectableItem : MonoBehaviour
         AlienHealth alienHealth = other.GetComponent<AlienHealth>() ?? other.GetComponentInParent<AlienHealth>();
         if (alienHealth != null)
         {
-            alienHealth.TakeDamage(damage);
+            alienHealth.TakeDamage(damage, true);
             Destroy(gameObject);
             return;
         }
@@ -121,16 +118,13 @@ public class ReflectableItem : MonoBehaviour
         FallingBarrel barrel = other.GetComponent<FallingBarrel>() ?? other.GetComponentInParent<FallingBarrel>();
         if (barrel != null)
         {
-            barrel.TakeDamage(damage);
+            barrel.TakeDamage(damage, true);
             Destroy(gameObject);
             return;
         }
 
         if (IsGround(other.gameObject.layer))
-        {
             Destroy(gameObject);
-            return;
-        }
     }
 
     private bool IsPlayerAttackHit(Collider2D other)

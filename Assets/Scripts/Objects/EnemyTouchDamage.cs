@@ -3,9 +3,10 @@ using UnityEngine;
 public class EnemyTouchDamage : MonoBehaviour
 {
     [SerializeField] private int damage = 1;
+    [SerializeField] private float hitCooldown = 0.8f;
+    [SerializeField] private LayerMask playerLayer;
 
     private float lastHitTime;
-    private float hitCooldown = 0.8f;
 
     private void OnCollisionStay2D(Collision2D collision)
     {
@@ -17,19 +18,23 @@ public class EnemyTouchDamage : MonoBehaviour
         TryDamage(other);
     }
 
-    void TryDamage(Collider2D other)
+    private void TryDamage(Collider2D other)
     {
-        if (Time.time - lastHitTime < hitCooldown) return;
+        if (!GameSessionState.IsSessionActive || GameSessionState.IsGameOver)
+            return;
+
+        if (Time.time - lastHitTime < hitCooldown)
+            return;
+
+        if ((playerLayer.value & (1 << other.gameObject.layer)) == 0)
+            return;
 
         PlayerHealth player = other.GetComponent<PlayerHealth>();
 
         if (player == null)
-            player = other.GetComponentInParent<PlayerHealth>();
+            return;
 
-        if (player != null)
-        {
-            player.TakeDamage(damage);
-            lastHitTime = Time.time;
-        }
+        player.TakeDamage(damage);
+        lastHitTime = Time.time;
     }
 }

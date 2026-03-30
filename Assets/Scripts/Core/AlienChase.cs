@@ -30,6 +30,12 @@ public class AlienChase : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (GameSessionState.IsGameOver)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         if (target == null)
         {
             FindPlayer();
@@ -60,10 +66,19 @@ public class AlienChase : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
+    }
+
     private void FindPlayer()
     {
         GameObject playerObj = GameObject.FindGameObjectWithTag(playerTag);
+
         if (playerObj != null)
             target = playerObj.transform;
+        else
+            target = null;
     }
 }

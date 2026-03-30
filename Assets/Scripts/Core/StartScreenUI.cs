@@ -7,8 +7,9 @@ public class StartScreenUI : MonoBehaviour
     [SerializeField] private Button startButton;
     [SerializeField] private PlayerController playerController;
     [SerializeField] private EnemySpawner enemySpawner;
+    [SerializeField] private AmbientShipSpawner ambientShipSpawner;
 
-    private bool gameStarted = false;
+    private bool gameStarted;
 
     private void Awake()
     {
@@ -20,12 +21,29 @@ public class StartScreenUI : MonoBehaviour
 
         if (enemySpawner == null)
             enemySpawner = FindFirstObjectByType<EnemySpawner>();
+
+        if (ambientShipSpawner == null)
+            ambientShipSpawner = FindFirstObjectByType<AmbientShipSpawner>();
+
+        Time.timeScale = 1f;
+        gameStarted = false;
+        GameSessionState.ResetToIdle();
+
+        if (playerController != null)
+            playerController.enabled = false;
+
+        if (enemySpawner != null)
+            enemySpawner.StopSpawning();
+
+        if (ambientShipSpawner != null)
+            ambientShipSpawner.StopSpawning();
+
+        if (startPanel != null)
+            startPanel.SetActive(true);
     }
 
     private void Start()
     {
-        Time.timeScale = 1f;
-
         if (GameSessionState.SkipStartOnReload)
         {
             GameSessionState.SkipStartOnReload = false;
@@ -44,7 +62,8 @@ public class StartScreenUI : MonoBehaviour
 
     private void Update()
     {
-        if (gameStarted) return;
+        if (gameStarted)
+            return;
 
         if (startPanel != null && startPanel.activeSelf)
         {
@@ -56,7 +75,8 @@ public class StartScreenUI : MonoBehaviour
     private void ShowStartPanel()
     {
         gameStarted = false;
-        GameSessionState.IsGameOver = false;
+        Time.timeScale = 1f;
+        GameSessionState.ResetToIdle();
 
         if (startPanel != null)
             startPanel.SetActive(true);
@@ -66,14 +86,19 @@ public class StartScreenUI : MonoBehaviour
 
         if (enemySpawner != null)
             enemySpawner.StopSpawning();
+
+        if (ambientShipSpawner != null)
+            ambientShipSpawner.StopSpawning();
     }
 
     public void StartGame()
     {
-        if (gameStarted) return;
+        if (gameStarted)
+            return;
 
         gameStarted = true;
-        GameSessionState.IsGameOver = false;
+        Time.timeScale = 1f;
+        GameSessionState.BeginSession();
 
         if (startPanel != null)
             startPanel.SetActive(false);
@@ -83,5 +108,8 @@ public class StartScreenUI : MonoBehaviour
 
         if (enemySpawner != null)
             enemySpawner.StartSpawning();
+
+        if (ambientShipSpawner != null)
+            ambientShipSpawner.StartSpawning();
     }
 }

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -8,30 +9,38 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] private Button restartButton;
     [SerializeField] private PlayerController playerController;
     [SerializeField] private EnemySpawner enemySpawner;
+    [SerializeField] private AmbientShipSpawner ambientShipSpawner;
+    [SerializeField] private TextMeshProUGUI finalScoreText;
+    [SerializeField] private TextMeshProUGUI historyScoreText;
 
-    private bool isShown = false;
+    private bool isShown;
+    private bool scoreSaved;
 
     private void Awake()
     {
-        if (gameOverPanel != null)
-            gameOverPanel.SetActive(false);
-
         if (playerController == null)
             playerController = FindFirstObjectByType<PlayerController>();
 
         if (enemySpawner == null)
             enemySpawner = FindFirstObjectByType<EnemySpawner>();
-    }
 
-    private void OnEnable()
-    {
-        PlayerHealth.OnPlayerDied += Show;
+        if (ambientShipSpawner == null)
+            ambientShipSpawner = FindFirstObjectByType<AmbientShipSpawner>();
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
 
         if (restartButton != null)
             restartButton.onClick.AddListener(RestartGame);
+
+        PlayerHealth.OnPlayerDied -= Show;
+        PlayerHealth.OnPlayerDied += Show;
+
+        isShown = false;
+        scoreSaved = false;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
         PlayerHealth.OnPlayerDied -= Show;
 
@@ -41,7 +50,8 @@ public class GameOverUI : MonoBehaviour
 
     private void Update()
     {
-        if (!isShown) return;
+        if (!isShown)
+            return;
 
         if (Input.GetKeyDown(KeyCode.R))
             RestartGame();
@@ -49,10 +59,11 @@ public class GameOverUI : MonoBehaviour
 
     private void Show()
     {
-        if (isShown) return;
+        if (isShown)
+            return;
 
         isShown = true;
-        GameSessionState.IsGameOver = true;
+        GameSessionState.EndSession();
 
         if (playerController != null)
             playerController.enabled = false;
@@ -60,20 +71,34 @@ public class GameOverUI : MonoBehaviour
         if (enemySpawner != null)
             enemySpawner.StopSpawning();
 
-        if (gameOverPanel != null)
-            gameOverPanel.SetActive(true);
+        if (ambientShipSpawner != null)
+            ambientShipSpawner.StopSpawning();
 
-        Time.timeScale = 0f;
+        if (!scoreSaved)
+        {
+            ScoreHistory.AddScore(ScoreManager.Score);
+            scoreSaved = true;
+        }
+
+        if (finalScoreText != null)
+            finalScoreText.text = "Score: " + ScoreManager.Score;
+
+        if (historyScoreText != null)
+            historyScoreText.text = ScoreHistory.GetFormattedHistory();
+
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+            gameOverPanel.transform.SetAsLastSibling();
+        }
     }
 
     public void RestartGame()
     {
         Time.timeScale = 1f;
         ScoreManager.ResetScore();
-
         GameSessionState.SkipStartOnReload = true;
-        GameSessionState.IsGameOver = false;
-
+        GameSessionState.ResetToIdle();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

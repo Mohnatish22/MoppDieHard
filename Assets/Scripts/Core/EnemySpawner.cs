@@ -16,18 +16,16 @@ public class EnemySpawner : MonoBehaviour
         Alien
     }
 
-    [Header("References")]
     [SerializeField] private BoxCollider2D arena;
     [SerializeField] private Transform player;
 
-    [Header("Barrels (spawn from top)")]
+    [Header("Barrels")]
     [SerializeField] private SpawnEntry[] barrelPrefabs;
     [SerializeField] private float barrelSpawnInterval = 3.5f;
     [SerializeField] private int maxBarrelsAlive = 4;
     [SerializeField] private float topSpawnOffset = 0.8f;
-    [SerializeField] private Vector3 barrelFixedScale = new Vector3(0.35f, 0.35f, 1f);
 
-    [Header("Aliens (spawn on side edges)")]
+    [Header("Aliens")]
     [SerializeField] private SpawnEntry[] alienPrefabs;
     [SerializeField] private float alienSpawnInterval = 4.5f;
     [SerializeField] private int maxAliensAlive = 3;
@@ -40,13 +38,17 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float heartTopOffset = 0.3f;
     [SerializeField] private float heartSidePadding = 0.5f;
 
-    [Header("Reflectable Items")]
+    [Header("Reflectables")]
     [SerializeField] private bool enableReflectableSpawning = true;
-    [SerializeField] private GameObject reflectablePrefab;
+    [SerializeField] private SpawnEntry[] reflectablePrefabs;
     [SerializeField] private float reflectableSpawnInterval = 12f;
     [SerializeField] private int maxReflectablesAlive = 1;
     [SerializeField] private float reflectableTopOffset = 0.35f;
     [SerializeField] private float reflectableSidePadding = 0.5f;
+
+    [Header("Auto Components")]
+    [SerializeField] private bool addFacePlayerToAliens = true;
+    [SerializeField] private bool addFacePlayerToReflectables = true;
 
     [Header("Difficulty")]
     [SerializeField] private float minBarrelInterval = 1.4f;
@@ -72,16 +74,33 @@ public class EnemySpawner : MonoBehaviour
     private Coroutine heartLoop;
     private Coroutine reflectableLoop;
 
+    private void Awake()
+    {
+        StopSpawning();
+    }
+
+    private void OnEnable()
+    {
+        if (!GameSessionState.IsSessionActive)
+            StopSpawning();
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        isActive = false;
+    }
+
     public void StartSpawning()
     {
-        if (GameSessionState.IsGameOver) return;
-        if (isActive) return;
+        if (isActive)
+            return;
+
+        if (!GameSessionState.IsSessionActive || GameSessionState.IsGameOver)
+            return;
 
         if (arena == null)
-        {
-            Debug.LogError("EnemySpawner: arena is not assigned.");
             return;
-        }
 
         if (player == null)
         {
@@ -89,6 +108,8 @@ public class EnemySpawner : MonoBehaviour
             if (playerObj != null)
                 player = playerObj.transform;
         }
+
+        enabled = true;
 
         aliveBarrels = 0;
         aliveAliens = 0;
@@ -103,7 +124,7 @@ public class EnemySpawner : MonoBehaviour
         if (enableHeartSpawning && heartPrefab != null)
             heartLoop = StartCoroutine(HeartSpawnLoop());
 
-        if (enableReflectableSpawning && reflectablePrefab != null)
+        if (enableReflectableSpawning && reflectablePrefabs != null && reflectablePrefabs.Length > 0)
             reflectableLoop = StartCoroutine(ReflectableSpawnLoop());
     }
 
@@ -111,38 +132,21 @@ public class EnemySpawner : MonoBehaviour
     {
         isActive = false;
 
-        if (barrelLoop != null)
-        {
-            StopCoroutine(barrelLoop);
-            barrelLoop = null;
-        }
-
-        if (alienLoop != null)
-        {
-            StopCoroutine(alienLoop);
-            alienLoop = null;
-        }
-
-        if (heartLoop != null)
-        {
-            StopCoroutine(heartLoop);
-            heartLoop = null;
-        }
-
-        if (reflectableLoop != null)
-        {
-            StopCoroutine(reflectableLoop);
-            reflectableLoop = null;
-        }
-
         StopAllCoroutines();
+
+        barrelLoop = null;
+        alienLoop = null;
+        heartLoop = null;
+        reflectableLoop = null;
+
+        enabled = false;
     }
 
     private IEnumerator BarrelSpawnLoop()
     {
         while (isActive)
         {
-            if (GameSessionState.IsGameOver)
+            if (!GameSessionState.IsSessionActive || GameSessionState.IsGameOver)
             {
                 StopSpawning();
                 yield break;
@@ -161,7 +165,7 @@ public class EnemySpawner : MonoBehaviour
     {
         while (isActive)
         {
-            if (GameSessionState.IsGameOver)
+            if (!GameSessionState.IsSessionActive || GameSessionState.IsGameOver)
             {
                 StopSpawning();
                 yield break;
@@ -180,7 +184,7 @@ public class EnemySpawner : MonoBehaviour
     {
         while (isActive)
         {
-            if (GameSessionState.IsGameOver)
+            if (!GameSessionState.IsSessionActive || GameSessionState.IsGameOver)
             {
                 StopSpawning();
                 yield break;
@@ -195,7 +199,7 @@ public class EnemySpawner : MonoBehaviour
     {
         while (isActive)
         {
-            if (GameSessionState.IsGameOver)
+            if (!GameSessionState.IsSessionActive || GameSessionState.IsGameOver)
             {
                 StopSpawning();
                 yield break;
@@ -210,10 +214,9 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnBarrel()
     {
-        if (GameSessionState.IsGameOver) return;
-
-        GameObject prefab = PickWeightedPrefab(barrelPrefabs);
-        if (prefab == null) return;
+        SpawnEntry entry = PickWeightedEntry(barrelPrefabs);
+        if (entry == null)
+            return;
 
         Bounds b = arena.bounds;
 
@@ -221,14 +224,12 @@ public class EnemySpawner : MonoBehaviour
         {
             float x = Random.Range(b.min.x + spawnPadding, b.max.x - spawnPadding);
             float y = b.max.y + topSpawnOffset;
+            Vector3 pos = new Vector3(x, y, 0f);
 
-            Vector3 spawnPos = new Vector3(x, y, 0f);
-
-            if (player != null && Vector2.Distance(spawnPos, player.position) < minDistanceFromPlayer)
+            if (player != null && Vector2.Distance(pos, player.position) < minDistanceFromPlayer)
                 continue;
 
-            GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity);
-            obj.transform.localScale = barrelFixedScale;
+            GameObject obj = Instantiate(entry.prefab, pos, Quaternion.identity);
 
             aliveBarrels++;
             RegisterSpawnedEnemy(obj, EnemyGroup.Barrel);
@@ -238,15 +239,17 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnAlien()
     {
-        if (GameSessionState.IsGameOver) return;
-
-        GameObject prefab = PickWeightedPrefab(alienPrefabs);
-        if (prefab == null) return;
-
-        if (!TryGetAlienSideSpawnPosition(out Vector3 spawnPos))
+        SpawnEntry entry = PickWeightedEntry(alienPrefabs);
+        if (entry == null)
             return;
 
-        GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity);
+        if (!TryGetAlienSideSpawnPosition(out Vector3 pos))
+            return;
+
+        GameObject obj = Instantiate(entry.prefab, pos, Quaternion.identity);
+
+        if (addFacePlayerToAliens)
+            EnsureFacePlayer(obj);
 
         aliveAliens++;
         RegisterSpawnedEnemy(obj, EnemyGroup.Alien);
@@ -254,92 +257,98 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnHeart()
     {
-        if (GameSessionState.IsGameOver) return;
-        if (!enableHeartSpawning) return;
-        if (heartPrefab == null) return;
-        if (arena == null) return;
+        if (heartPrefab == null || arena == null)
+            return;
 
-        Bounds bounds = arena.bounds;
+        Bounds b = arena.bounds;
+        float x = Random.Range(b.min.x + heartSidePadding, b.max.x - heartSidePadding);
+        float y = b.max.y + heartTopOffset;
+        Vector3 pos = new Vector3(x, y, 0f);
 
-        float minX = bounds.min.x + heartSidePadding;
-        float maxX = bounds.max.x - heartSidePadding;
-        float spawnY = bounds.max.y + heartTopOffset;
-
-        float randomX = Random.Range(minX, maxX);
-        Vector3 spawnPos = new Vector3(randomX, spawnY, 0f);
-
-        Instantiate(heartPrefab, spawnPos, Quaternion.identity);
+        Instantiate(heartPrefab, pos, Quaternion.identity);
     }
 
     private void SpawnReflectable()
     {
-        if (GameSessionState.IsGameOver) return;
-        if (!enableReflectableSpawning) return;
-        if (reflectablePrefab == null) return;
-        if (arena == null) return;
-
-        Bounds bounds = arena.bounds;
-
-        for (int i = 0; i < maxSpawnPointAttempts; i++)
-        {
-            float minX = bounds.min.x + reflectableSidePadding;
-            float maxX = bounds.max.x - reflectableSidePadding;
-            float spawnY = bounds.max.y + reflectableTopOffset;
-
-            float randomX = Random.Range(minX, maxX);
-            Vector3 spawnPos = new Vector3(randomX, spawnY, 0f);
-
-            if (player != null && Vector2.Distance(spawnPos, player.position) < minDistanceFromPlayer)
-                continue;
-
-            GameObject obj = Instantiate(reflectablePrefab, spawnPos, Quaternion.identity);
-
-            ReflectableItem item = obj.GetComponent<ReflectableItem>();
-            if (item != null)
-                item.Init(this);
-
-            aliveReflectables++;
+        SpawnEntry entry = PickWeightedEntry(reflectablePrefabs);
+        if (entry == null || arena == null)
             return;
-        }
-    }
 
-    private bool TryGetAlienSideSpawnPosition(out Vector3 result)
-    {
         Bounds b = arena.bounds;
 
         for (int i = 0; i < maxSpawnPointAttempts; i++)
         {
-            bool left = Random.value < 0.5f;
+            float x = Random.Range(b.min.x + reflectableSidePadding, b.max.x - reflectableSidePadding);
+            float y = b.max.y + reflectableTopOffset;
+            Vector3 pos = new Vector3(x, y, 0f);
 
-            float x = left ? b.min.x + alienEdgeInset : b.max.x - alienEdgeInset;
+            if (player != null && Vector2.Distance(pos, player.position) < minDistanceFromPlayer)
+                continue;
+
+            GameObject obj = Instantiate(entry.prefab, pos, Quaternion.identity);
+
+            if (addFacePlayerToReflectables)
+                EnsureFacePlayer(obj);
+
+            aliveReflectables++;
+            RegisterSpawnedReflectable(obj);
+            return;
+        }
+    }
+
+    private bool TryGetAlienSideSpawnPosition(out Vector3 pos)
+    {
+        pos = Vector3.zero;
+
+        if (arena == null)
+            return false;
+
+        Bounds b = arena.bounds;
+
+        for (int i = 0; i < maxSpawnPointAttempts; i++)
+        {
+            bool spawnLeft = Random.value < 0.5f;
+            float x = spawnLeft ? b.min.x + alienEdgeInset : b.max.x - alienEdgeInset;
             float y = Random.Range(b.min.y + spawnPadding, b.max.y - spawnPadding);
-
             Vector3 candidate = new Vector3(x, y, 0f);
 
             if (player != null && Vector2.Distance(candidate, player.position) < minDistanceFromPlayer)
                 continue;
 
-            result = candidate;
+            pos = candidate;
             return true;
         }
 
-        result = Vector3.zero;
         return false;
     }
 
-    private GameObject PickWeightedPrefab(SpawnEntry[] entries)
+    private void EnsureFacePlayer(GameObject obj)
     {
-        if (entries == null || entries.Length == 0) return null;
+        if (obj == null || player == null)
+            return;
+
+        FacePlayer face = obj.GetComponent<FacePlayer>();
+        if (face == null)
+            face = obj.AddComponent<FacePlayer>();
+
+        face.SetTarget(player);
+    }
+
+    private SpawnEntry PickWeightedEntry(SpawnEntry[] entries)
+    {
+        if (entries == null || entries.Length == 0)
+            return null;
 
         float totalWeight = 0f;
 
         for (int i = 0; i < entries.Length; i++)
         {
             if (entries[i] != null && entries[i].prefab != null)
-                totalWeight += Mathf.Max(0f, entries[i].weight);
+                totalWeight += Mathf.Max(0.01f, entries[i].weight);
         }
 
-        if (totalWeight <= 0f) return null;
+        if (totalWeight <= 0f)
+            return null;
 
         float roll = Random.value * totalWeight;
         float sum = 0f;
@@ -349,36 +358,21 @@ public class EnemySpawner : MonoBehaviour
             if (entries[i] == null || entries[i].prefab == null)
                 continue;
 
-            sum += Mathf.Max(0f, entries[i].weight);
+            sum += Mathf.Max(0.01f, entries[i].weight);
 
             if (roll <= sum)
-                return entries[i].prefab;
+                return entries[i];
         }
 
-        return null;
+        return entries[entries.Length - 1];
     }
 
-    private void RegisterSpawnedEnemy(GameObject obj, EnemyGroup group)
+    private float GetProgress01()
     {
-        SpawnedEnemy marker = obj.GetComponent<SpawnedEnemy>();
+        if (rampDuration <= 0f)
+            return 1f;
 
-        if (marker == null)
-            marker = obj.AddComponent<SpawnedEnemy>();
-
-        marker.Init(this, group);
-    }
-
-    public void NotifyEnemyDestroyed(EnemyGroup group)
-    {
-        if (group == EnemyGroup.Barrel)
-            aliveBarrels = Mathf.Max(0, aliveBarrels - 1);
-        else
-            aliveAliens = Mathf.Max(0, aliveAliens - 1);
-    }
-
-    public void NotifyReflectableDestroyed()
-    {
-        aliveReflectables = Mathf.Max(0, aliveReflectables - 1);
+        return Mathf.Clamp01((Time.time - startTime) / rampDuration);
     }
 
     private float GetCurrentBarrelInterval()
@@ -391,9 +385,41 @@ public class EnemySpawner : MonoBehaviour
         return Mathf.Lerp(alienSpawnInterval, minAlienInterval, GetProgress01());
     }
 
-    private float GetProgress01()
+    private void RegisterSpawnedEnemy(GameObject obj, EnemyGroup group)
     {
-        if (rampDuration <= 0f) return 1f;
-        return Mathf.Clamp01((Time.time - startTime) / rampDuration);
+        if (obj == null)
+            return;
+
+        SpawnedEnemy tracker = obj.GetComponent<SpawnedEnemy>();
+        if (tracker == null)
+            tracker = obj.AddComponent<SpawnedEnemy>();
+
+        tracker.Init(this, group);
+    }
+
+    private void RegisterSpawnedReflectable(GameObject obj)
+    {
+        if (obj == null)
+            return;
+
+        SpawnedReflectableTracker tracker = obj.GetComponent<SpawnedReflectableTracker>();
+        if (tracker == null)
+            tracker = obj.AddComponent<SpawnedReflectableTracker>();
+
+        tracker.Init(this);
+    }
+
+    public void NotifyEnemyDestroyed(EnemyGroup group)
+    {
+        if (group == EnemyGroup.Barrel)
+            aliveBarrels = Mathf.Max(0, aliveBarrels - 1);
+
+        if (group == EnemyGroup.Alien)
+            aliveAliens = Mathf.Max(0, aliveAliens - 1);
+    }
+
+    public void NotifyReflectableDestroyed()
+    {
+        aliveReflectables = Mathf.Max(0, aliveReflectables - 1);
     }
 }

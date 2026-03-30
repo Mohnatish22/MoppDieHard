@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7871097815634021919}
   - component: {fileID: 538070118963790264}
   - component: {fileID: -7157885859544384951}
-  m_Layer: 3
+  m_Layer: 9
   m_Name: Heart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1206425875
   m_SortingLayer: 3
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 516283494600122218, guid: 402804b283408524e83fa29df8ccd97c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

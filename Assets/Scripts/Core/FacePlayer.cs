@@ -1,35 +1,37 @@
 using UnityEngine;
 
-[RequireComponent(typeof(SpriteRenderer))]
 public class FacePlayer : MonoBehaviour
 {
-    [SerializeField] private Transform player;
-    [SerializeField] private bool faceRightByDefault = true;
+    [SerializeField] private bool faceRightWhenTargetIsRight = true;
 
-    private SpriteRenderer sr;
+    private Transform target;
+    private Vector3 initialScale;
 
     private void Awake()
     {
-        sr = GetComponent<SpriteRenderer>();
+        initialScale = transform.localScale;
+    }
 
-        if (player == null)
-        {
-            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-            if (playerObj != null)
-                player = playerObj.transform;
-        }
+    public void SetTarget(Transform newTarget)
+    {
+        target = newTarget;
     }
 
     private void Update()
     {
-        if (GameSessionState.IsGameOver) return;
-        if (player == null) return;
+        if (target == null)
+            return;
 
-        bool playerIsRight = player.position.x > transform.position.x;
+        Vector3 scale = initialScale;
+        float absX = Mathf.Abs(initialScale.x);
 
-        if (faceRightByDefault)
-            sr.flipX = !playerIsRight;
+        bool targetIsRight = target.position.x > transform.position.x;
+
+        if (faceRightWhenTargetIsRight)
+            scale.x = targetIsRight ? absX : -absX;
         else
-            sr.flipX = playerIsRight;
+            scale.x = targetIsRight ? -absX : absX;
+
+        transform.localScale = scale;
     }
 }

@@ -19,6 +19,7 @@ public class PlayerHealth : MonoBehaviour
     private SpriteRenderer sr;
     private Color originalColor;
     private PlayerController controller;
+    private PlayerAudioController audioController;
 
     public int CurrentHP => currentHP;
     public int MaxHP => maxHP;
@@ -31,8 +32,11 @@ public class PlayerHealth : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         controller = GetComponent<PlayerController>();
+        audioController = GetComponent<PlayerAudioController>();
         originalColor = sr.color;
         currentHP = maxHP;
+        invulnerable = false;
+        dead = false;
     }
 
     private void Start()
@@ -42,12 +46,16 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (dead) return;
-        if (invulnerable) return;
+        if (dead)
+            return;
+
+        if (invulnerable)
+            return;
 
         currentHP -= damage;
         currentHP = Mathf.Max(0, currentHP);
 
+        audioController?.PlayDamage();
         OnHealthChanged?.Invoke(currentHP, maxHP);
 
         if (currentHP <= 0)
@@ -57,6 +65,23 @@ public class PlayerHealth : MonoBehaviour
         }
 
         StartCoroutine(InvulnerabilityRoutine());
+    }
+
+    public void Heal(int amount)
+    {
+        if (dead)
+            return;
+
+        if (amount <= 0)
+            return;
+
+        if (currentHP >= maxHP)
+            return;
+
+        currentHP += amount;
+        currentHP = Mathf.Min(currentHP, maxHP);
+
+        OnHealthChanged?.Invoke(currentHP, maxHP);
     }
 
     private IEnumerator InvulnerabilityRoutine()
@@ -72,7 +97,11 @@ public class PlayerHealth : MonoBehaviour
 
     private void Die()
     {
+        if (dead)
+            return;
+
         dead = true;
+        audioController?.PlayDeath();
 
         if (controller != null)
             controller.StopMovement();
